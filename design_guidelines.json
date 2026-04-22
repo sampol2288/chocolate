@@ -1,0 +1,107 @@
+{
+  "theme": "dark",
+  "archetype": "5 (Jewel & Luxury)",
+  "colors": {
+    "background": "#0F0B0A",
+    "surface": "#1A1311",
+    "surface_glass": "rgba(26, 19, 17, 0.7)",
+    "primary": "#D4AF37",
+    "primary_hover": "#F3D060",
+    "secondary": "#4A151C",
+    "text_primary": "#F5EFE6",
+    "text_secondary": "#B5A99F",
+    "border": "rgba(212, 175, 55, 0.15)",
+    "border_glow": "rgba(212, 175, 55, 0.4)",
+    "error": "#D32F2F",
+    "success": "#388E3C"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Cormorant Garamond', serif",
+      "body": "'Outfit', sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-light leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-light",
+      "h3": "text-xl sm:text-2xl font-normal",
+      "body": "text-base font-light leading-relaxed tracking-wide",
+      "label": "text-xs uppercase tracking-[0.2em]"
+    }
+  },
+  "spacing_and_layout": {
+    "container_padding": "px-6 md:px-12 lg:px-24",
+    "section_gap": "py-24 md:py-32",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8",
+    "border_radius": "rounded-none"
+  },
+  "surfaces_and_effects": {
+    "glassmorphism": "bg-[#1A1311]/70 backdrop-blur-xl border border-[#D4AF37]/20 shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
+    "solid_card": "bg-[#1A1311] border border-[#D4AF37]/10",
+    "glow": "drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]"
+  },
+  "components": {
+    "button_primary": "bg-[#D4AF37] text-[#0F0B0A] px-8 py-4 font-body uppercase tracking-[0.1em] text-sm hover:bg-[#F3D060] transition-colors duration-300",
+    "button_secondary": "bg-transparent border border-[#D4AF37] text-[#D4AF37] px-8 py-4 font-body uppercase tracking-[0.1em] text-sm hover:bg-[#D4AF37] hover:text-[#0F0B0A] transition-colors duration-300",
+    "navigation": "fixed top-0 w-full z-50 bg-[#0F0B0A]/80 backdrop-blur-md border-b border-[#D4AF37]/10",
+    "input": "bg-transparent border-b border-[#D4AF37]/30 focus:border-[#D4AF37] text-[#F5EFE6] px-0 py-2 outline-none w-full"
+  },
+  "motion_and_interactions": {
+    "scroll": "lenis for momentum scrolling",
+    "hover_effects": "slight scale-up (scale-105) for images, border color transition for cards",
+    "page_transitions": "framer-motion fade in and slide up",
+    "3d_elements": "react-three-fiber for hero scene and product viewer"
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1760224254117-7a40f7f03fe2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxkYXJrJTIwbHV4dXJ5JTIwdGV4dHVyZXxlbnwwfHx8fDE3NzY4NTg1ODV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark blue fabric with soft light reflections, use as a dark textured background behind 3D objects"
+      },
+      {
+        "category": "story_farm",
+        "url": "https://images.pexels.com/photos/14436361/pexels-photo-14436361.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Vibrant cacao pods hanging from a tree, highlighted with lush green leaves and dappled sunlight"
+      },
+      {
+        "category": "story_process",
+        "url": "https://images.pexels.com/photos/31462802/pexels-photo-31462802.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Luxurious dark chocolate drips smoothly over a spoon"
+      },
+      {
+        "category": "product_truffle",
+        "url": "https://images.pexels.com/photos/15510969/pexels-photo-15510969.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Close-up of gourmet truffles in a stylish white box"
+      },
+      {
+        "category": "product_bar",
+        "url": "https://images.unsplash.com/photo-1772985740836-a79ab5ec8b5c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBjaG9jb2xhdGUlMjBiYXJ8ZW58MHx8fHwxNzc2ODU4NTY5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Chocolate bark with nuts and dried fruit on purple silk"
+      },
+      {
+        "category": "product_giftbox",
+        "url": "https://images.pexels.com/photos/29483161/pexels-photo-29483161.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Elegant box of assorted chocolates with a decorative ribbon"
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width: 1.5, color: text_primary or primary"
+    }
+  },
+  "instructions_to_main_agent": [
+    "NOTE: You are working with .js / .jsx files. Do not use TypeScript (.tsx). Use prop-types or standard ES6 syntax.",
+    "Install and use '@react-three/fiber' and '@react-three/drei' for the 3D hero scene and interactive product viewers.",
+    "Use '@studio-freight/lenis' for smooth scrolling.",
+    "Do NOT use 'Inter' font. Use 'Cormorant Garamond' for headings and 'Outfit' for body. Import these via Google Fonts in index.css.",
+    "Apply Archetype 5 (Jewel & Luxury) with a Dark Theme. Backgrounds should be deep brown/black (#0F0B0A) with gold (#D4AF37) accents.",
+    "Implement the bento grid (Mode A: The Tetris Grid) for the Story and About sections to create asymmetric visual interest.",
+    "All interactive elements MUST have 'data-testid' attributes (e.g., 'add-to-cart-button', 'checkout-button', 'navigation-link').",
+    "Never use placeholder images. Use the exact provided media URLs from the 'media' section.",
+    "Use text shadows or dark gradient overlays (bg-black/50) under text if placed on top of images.",
+    "Avoid generic card components; use rectangular, hard-edged containers or 1px subtle gold borders instead.",
+    "Ensure 'prefers-reduced-motion' is respected for animations.",
+    "Build a custom HTML/Tailwind layout for marketing-heavy pages (Home, Story) and use heavily customized Shadcn components for functional parts (Cart Drawer, Forms, Dialogs).",
+    "For the 3D rotating product, if custom 3D models aren't available, build a beautiful CSS/JS rotating image gallery or use basic primitive geometry with rich chocolate materials in Three.js as an abstract representation."
+  ]
+}
