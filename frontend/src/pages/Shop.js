@@ -95,7 +95,7 @@ export default function Shop() {
 
   useEffect(() => {
     axios.get(`${API}/categories`).then(r => setCategories(['all', ...r.data])).catch(() => setCategories(['all']));
-  }, []);
+  }, [setCategories]);
 
   useEffect(() => {
     setLoading(true);
@@ -153,7 +153,7 @@ export default function Shop() {
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="animate-pulse" style={{ background: '#1A1311', border: '1px solid rgba(212,175,55,0.05)', aspectRatio: '4/5' }} />
+                <div key={`skeleton-${i}`} className="animate-pulse" style={{ background: '#1A1311', border: '1px solid rgba(212,175,55,0.05)', aspectRatio: '4/5' }} />
               ))}
             </div>
           ) : (

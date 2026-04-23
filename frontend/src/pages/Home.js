@@ -73,7 +73,7 @@ export default function Home() {
 
   useEffect(() => {
     axios.get(`${API}/products?featured=true`).then(r => setFeatured(r.data)).catch(() => {});
-  }, []);
+  }, [setFeatured]);
 
   return (
     <main data-testid="home-page">

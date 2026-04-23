@@ -88,7 +88,7 @@ function Chapter({ chapter, index }) {
               {chapter.title}
             </h2>
             {chapter.body.split('\n\n').map((para, i) => (
-              <p key={i} className="text-[#B5A99F] leading-relaxed mb-4 text-base">{para}</p>
+              <p key={`${chapter.num}-para-${i}`} className="text-[#B5A99F] leading-relaxed mb-4 text-base">{para}</p>
             ))}
           </motion.div>
         </div>

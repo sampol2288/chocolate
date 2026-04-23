@@ -1,6 +1,11 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+// Color constants at module level to avoid stale-closure dependency warnings
+const CHOC_DARK = 0x3D1A0E;
+const CHOC_MILK = 0x8B5523;
+const CHOC_GOLD = 0xD4AF37;
+
 export default function ProductViewer3D({ category = 'bars' }) {
   const mountRef = useRef(null);
 
@@ -36,10 +41,7 @@ export default function ProductViewer3D({ category = 'bars' }) {
     scene.add(fill);
 
     const group = new THREE.Group();
-    const DARK = 0x3D1A0E;
-    const MILK = 0x8B5523;
-    const GOLD = 0xD4AF37;
-    const WHITE = 0xF5E6C8;
+    // Uses module-level CHOC_DARK, CHOC_MILK, CHOC_GOLD constants
 
     if (category === 'truffles') {
       // Truffle spheres cluster
@@ -49,8 +51,8 @@ export default function ProductViewer3D({ category = 'bars' }) {
       ];
       positions.forEach(([x, y, z], i) => {
         const geo = new THREE.SphereGeometry(0.38, 32, 32);
-        const col = i % 3 === 0 ? DARK : i % 3 === 1 ? MILK : GOLD;
-        const mat = new THREE.MeshStandardMaterial({ color: col, roughness: col === GOLD ? 0.2 : 0.6, metalness: col === GOLD ? 0.7 : 0.1 });
+        const col = i % 3 === 0 ? CHOC_DARK : i % 3 === 1 ? CHOC_MILK : CHOC_GOLD;
+        const mat = new THREE.MeshStandardMaterial({ color: col, roughness: col === CHOC_GOLD ? 0.2 : 0.6, metalness: col === CHOC_GOLD ? 0.7 : 0.1 });
         const m = new THREE.Mesh(geo, mat);
         m.position.set(x, y, z);
         m.castShadow = true;
@@ -70,7 +72,7 @@ export default function ProductViewer3D({ category = 'bars' }) {
       group.add(lid);
       // Gold ribbon
       const ribGeo = new THREE.BoxGeometry(0.12, 1.75, 2.12);
-      const ribMat = new THREE.MeshStandardMaterial({ color: GOLD, roughness: 0.15, metalness: 0.8 });
+      const ribMat = new THREE.MeshStandardMaterial({ color: CHOC_GOLD, roughness: 0.15, metalness: 0.8 });
       group.add(new THREE.Mesh(ribGeo, ribMat));
       const ribGeo2 = new THREE.BoxGeometry(2.12, 1.75, 0.12);
       group.add(new THREE.Mesh(ribGeo2, ribMat));
@@ -85,7 +87,7 @@ export default function ProductViewer3D({ category = 'bars' }) {
     } else {
       // Chocolate bar (default for bars, custom, etc.)
       const bodyGeo = new THREE.BoxGeometry(3, 0.28, 1.9);
-      const bodyMat = new THREE.MeshStandardMaterial({ color: DARK, roughness: 0.45, metalness: 0.12 });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: CHOC_DARK, roughness: 0.45, metalness: 0.12 });
       const body = new THREE.Mesh(bodyGeo, bodyMat);
       body.castShadow = true;
       group.add(body);
@@ -99,7 +101,7 @@ export default function ProductViewer3D({ category = 'bars' }) {
         }
       }
       // Wrapper edge
-      const wrapMat = new THREE.MeshStandardMaterial({ color: GOLD, roughness: 0.15, metalness: 0.9, transparent: true, opacity: 0.6 });
+      const wrapMat = new THREE.MeshStandardMaterial({ color: CHOC_GOLD, roughness: 0.15, metalness: 0.9, transparent: true, opacity: 0.6 });
       const wrapGeo = new THREE.BoxGeometry(3.05, 0.32, 1.95);
       const wrap = new THREE.Mesh(wrapGeo, wrapMat);
       wrap.position.y = -0.02;

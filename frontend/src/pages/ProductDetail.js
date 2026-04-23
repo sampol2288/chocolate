@@ -122,7 +122,7 @@ export default function ProductDetail() {
             <div className="flex items-center gap-3 mb-6" data-testid="product-rating">
               <div className="flex gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={14} fill={i < Math.round(product.rating) ? '#D4AF37' : 'none'} className="text-[#D4AF37]" />
+                  <Star key={`star-position-${i}`} size={14} fill={i < Math.round(product.rating) ? '#D4AF37' : 'none'} className="text-[#D4AF37]" />
                 ))}
               </div>
               <span className="text-sm text-[#B5A99F]">{product.rating} · {product.reviews} reviews</span>

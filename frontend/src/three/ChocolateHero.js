@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+// Constants outside component to avoid stale-closure dependency warnings
+const HERO_COLORS = [0x3D1A0E, 0x5C2A15, 0x7B3F00, 0x8B4513, 0xA0522D, 0xD4AF37];
+const GOLD_COLOR = 0xD4AF37;
+
 export default function ChocolateHero() {
   const mountRef = useRef(null);
 
@@ -32,8 +36,7 @@ export default function ChocolateHero() {
     rim.position.set(0, -5, -2);
     scene.add(rim);
 
-    // Chocolate shapes
-    const COLORS = [0x3D1A0E, 0x5C2A15, 0x7B3F00, 0x8B4513, 0xA0522D, 0xD4AF37];
+    // Chocolate shapes (uses module-level HERO_COLORS & GOLD_COLOR constants)
     const meshes = [];
 
     for (let i = 0; i < 30; i++) {
@@ -47,11 +50,11 @@ export default function ChocolateHero() {
         geo = new THREE.TorusGeometry(0.18 + Math.random() * 0.22, 0.05 + Math.random() * 0.04, 8, 40);
       }
 
-      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const color = HERO_COLORS[Math.floor(Math.random() * HERO_COLORS.length)];
       const mat = new THREE.MeshStandardMaterial({
         color,
-        roughness: color === 0xD4AF37 ? 0.15 : 0.45,
-        metalness: color === 0xD4AF37 ? 0.85 : 0.12,
+        roughness: color === GOLD_COLOR ? 0.15 : 0.45,
+        metalness: color === GOLD_COLOR ? 0.85 : 0.12,
       });
 
       const mesh = new THREE.Mesh(geo, mat);
