@@ -16,24 +16,25 @@ export default function ChocolateHero() {
     const H = el.offsetHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xFAF5EF); // warm cream background
     const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 100);
     camera.position.z = 8;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     renderer.setSize(W, H);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     el.appendChild(renderer.domElement);
 
-    // Lights
-    scene.add(new THREE.AmbientLight(0x110808, 2));
-    const gold = new THREE.PointLight(0xD4AF37, 5, 30);
-    gold.position.set(4, 5, 5);
-    scene.add(gold);
-    const fill = new THREE.PointLight(0x7B3F00, 2.5, 25);
-    fill.position.set(-6, -4, 3);
+    // Bright studio lighting for light background
+    scene.add(new THREE.AmbientLight(0xFFEDD8, 3.5)); // warm bright ambient
+    const key = new THREE.PointLight(0xFFD580, 5, 35); // warm golden key
+    key.position.set(5, 6, 6);
+    scene.add(key);
+    const fill = new THREE.PointLight(0xFFCCAA, 3, 28); // soft warm fill
+    fill.position.set(-6, -2, 4);
     scene.add(fill);
-    const rim = new THREE.PointLight(0x4A151C, 1.5, 20);
-    rim.position.set(0, -5, -2);
+    const rim = new THREE.PointLight(0xD4AF37, 3, 22); // gold rim accent
+    rim.position.set(2, 4, -3);
     scene.add(rim);
 
     // Chocolate shapes (uses module-level HERO_COLORS & GOLD_COLOR constants)
@@ -85,7 +86,7 @@ export default function ChocolateHero() {
       pPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
     }
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0xD4AF37, size: 0.022, transparent: true, opacity: 0.45 });
+    const pMat = new THREE.PointsMaterial({ color: 0x3D1A0E, size: 0.025, transparent: true, opacity: 0.25 });
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 

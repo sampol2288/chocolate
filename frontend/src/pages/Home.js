@@ -78,28 +78,35 @@ export default function Home() {
   return (
     <main data-testid="home-page">
       {/* ── Hero ── */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section"
+        style={{ background: '#FAF5EF' }}>
         <ChocolateHero />
-        {/* Dark overlay */}
-        <div className="absolute inset-0 z-[1]"
-          style={{ background: 'radial-gradient(ellipse at center, rgba(15,11,10,0.3) 0%, rgba(15,11,10,0.75) 100%)' }} />
+        {/* Top gradient so nav links remain readable */}
+        <div className="absolute top-0 left-0 right-0 h-36 z-[1] pointer-events-none"
+          style={{ background: 'linear-gradient(to bottom, rgba(26,15,10,0.35) 0%, transparent 100%)' }} />
+        {/* Soft vignette at bottom for smooth transition to next section */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 z-[1] pointer-events-none"
+          style={{ background: 'linear-gradient(to top, rgba(15,11,10,0.45) 0%, transparent 100%)' }} />
         {/* Hero Content */}
         <div className="relative z-[2] text-center px-6 max-w-4xl mx-auto">
           <motion.p
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }}
             className="text-xs uppercase tracking-[0.4em] text-[#D4AF37] mb-6"
+            style={{ textShadow: '0 1px 4px rgba(250,245,239,0.8)' }}
           >
             Food of the Gods
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.9 }}
-            className="font-['Cormorant_Garamond'] text-5xl sm:text-6xl lg:text-8xl font-light text-[#F5EFE6] leading-none tracking-tight mb-6"
+            className="font-['Cormorant_Garamond'] text-5xl sm:text-6xl lg:text-8xl font-light leading-none tracking-tight mb-6"
+            style={{ color: '#1A0F0A', textShadow: '0 2px 12px rgba(250,245,239,0.6)' }}
           >
             THÉOBROMA
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.8 }}
-            className="text-base sm:text-lg text-[#B5A99F] mb-10 font-light tracking-wide max-w-xl mx-auto"
+            className="text-base sm:text-lg mb-10 font-light tracking-wide max-w-xl mx-auto"
+            style={{ color: '#5C3A2A' }}
           >
             Crafted from the rarest cacao on earth. An experience beyond chocolate.
           </motion.p>
@@ -108,12 +115,12 @@ export default function Home() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link to="/shop">
-              <button data-testid="hero-shop-btn" className="px-10 py-4 text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#F3D060] transition-all duration-300" style={{ background: '#D4AF37', color: '#0F0B0A' }}>
+              <button data-testid="hero-shop-btn" className="px-10 py-4 text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#F3D060] transition-all duration-300" style={{ background: '#D4AF37', color: '#1A0F0A' }}>
                 Explore Collection
               </button>
             </Link>
             <Link to="/story">
-              <button data-testid="hero-story-btn" className="px-10 py-4 text-xs uppercase tracking-[0.2em] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0F0B0A] transition-all duration-300" style={{ border: '1px solid rgba(212,175,55,0.5)' }}>
+              <button data-testid="hero-story-btn" className="px-10 py-4 text-xs uppercase tracking-[0.2em] hover:bg-[#1A0F0A] hover:text-[#FAF5EF] transition-all duration-300" style={{ border: '1px solid rgba(26,15,10,0.4)', color: '#1A0F0A' }}>
                 Our Story
               </button>
             </Link>
@@ -124,8 +131,8 @@ export default function Home() {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[2] flex flex-col items-center gap-2"
         >
-          <span className="text-xs uppercase tracking-[0.3em] text-[#B5A99F]">Scroll</span>
-          <div className="w-px h-12 animate-shimmer" style={{ background: 'linear-gradient(to bottom, #D4AF37, transparent)' }} />
+          <span className="text-xs uppercase tracking-[0.3em]" style={{ color: '#5C3A2A' }}>Scroll</span>
+          <div className="w-px h-12 animate-shimmer" style={{ background: 'linear-gradient(to bottom, #5C3A2A, transparent)' }} />
         </motion.div>
       </section>
 
